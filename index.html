@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VNA Pricing &amp; Revenue Management — Lộ trình ôn thi 9 ngày</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="lotus-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <path d="M18 5c2.8 4.2 3.8 8.4 3.2 12.2 2.4-2.8 5.8-4.5 9.8-4.2-1.8 4.3-4.6 7.4-8.4 9.2 3 .3 5.7 1.4 7.8 3.2-3.7 1.5-7.8 1.3-12.4-.5-4.6 1.8-8.7 2-12.4.5 2.1-1.8 4.8-2.9 7.8-3.2-3.8-1.8-6.6-4.9-8.4-9.2 4-.3 7.4 1.4 9.8 4.2C14.2 13.4 15.2 9.2 18 5Z" fill="#C99700"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Vietnam Airlines</div>
+          <div class="brand-sub">Pricing &amp; RM Prep · 9 Ngày</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🗺️</span><span>Lộ trình 9 ngày</span>
+        </button>
+        <button class="nav-item" data-view="vault">
+          <span class="nav-icon">🎯</span><span>Kho câu sai</span>
+          <span class="nav-badge" id="nav-vault-count">0</span>
+        </button>
+        <button class="nav-item" data-view="bookmarks">
+          <span class="nav-icon">⭐</span><span>Câu đã đánh dấu</span>
+          <span class="nav-badge subtle" id="nav-bookmark-count">0</span>
+        </button>
+        <button class="nav-item" data-view="formulas">
+          <span class="nav-icon">📐</span><span>Sổ tay công thức</span>
+        </button>
+        <button class="nav-item" data-view="glossary">
+          <span class="nav-icon">📖</span><span>Từ điển thuật ngữ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-days-label">Truy cập nhanh từng ngày</div>
+      <div class="sidebar-days" id="sidebar-days"></div>
+
+      <div class="sidebar-footer">
+        <div class="backup-row">
+          <button class="btn-ghost btn-sm" id="btn-export" title="Xuất file JSON sao lưu tiến độ">⬇ Xuất</button>
+          <button class="btn-ghost btn-sm" id="btn-import" title="Nhập file JSON khôi phục tiến độ">⬆ Nhập</button>
+          <button class="btn-ghost btn-sm danger-text" id="btn-reset" title="Xóa toàn bộ tiến độ">↺ Đặt lại</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+        </div>
+        <div class="sidebar-meta">Dữ liệu tự động lưu trên trình duyệt</div>
+      </div>
+    </aside>
+
+    <!-- Mobile header -->
+    <header class="mobile-bar">
+      <button class="icon-btn" id="btn-menu" aria-label="Mở menu">☰</button>
+      <div class="mobile-title">VNA Pricing &amp; RM · 9 Ngày</div>
+      <button class="icon-btn" id="btn-calc-mobile" aria-label="Máy tính nháp">🧮</button>
+    </header>
+    <div class="backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main workspace -->
+    <main class="main-content" id="main-content">
+      <!-- Dynamic view renders here -->
+    </main>
+  </div>
+
+  <!-- Floating Calculator & Scratchpad -->
+  <button class="fab-calc" id="fab-calc" title="Mở Máy tính & Giấy nháp nhanh">
+    🧮 <span>Máy tính nháp</span>
+  </button>
+
+  <section class="calc-drawer hidden" id="calc-drawer" aria-label="Máy tính và giấy nháp nhanh">
+    <div class="calc-header">
+      <strong>🧮 Máy tính &amp; Giấy nháp nhanh</strong>
+      <button class="icon-btn" id="btn-close-calc" aria-label="Đóng">✕</button>
+    </div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" data-calctab="calculator">Máy tính</button>
+      <button class="calc-tab" data-calctab="scratchpad">Giấy nháp</button>
+    </div>
+    <div class="calc-pane active" id="pane-calculator">
+      <input type="text" id="calc-input" class="calc-display" placeholder="vd: sqrt(2*154*40000/(0.01*490))" autocomplete="off">
+      <div class="calc-result-row">
+        <span id="calc-result" class="calc-result">= 0</span>
+        <button class="btn-ghost btn-sm" id="btn-calc-copy" title="Chép kết quả">Copy</button>
+      </div>
+      <div class="calc-grid">
+        <button data-key="C" class="k-fn">C</button>
+        <button data-key="BS" class="k-fn">⌫</button>
+        <button data-key="(" class="k-fn">(</button>
+        <button data-key=")" class="k-fn">)</button>
+
+        <button data-key="sqrt(" class="k-fn">√</button>
+        <button data-key="^2" class="k-fn">x²</button>
+        <button data-key="^" class="k-fn">^</button>
+        <button data-key="/" class="k-op">÷</button>
+
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button data-key="*" class="k-op">×</button>
+
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button data-key="-" class="k-op">−</button>
+
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button data-key="+" class="k-op">+</button>
+
+        <button data-key="0" class="span-2">0</button>
+        <button data-key=".">.</button>
+        <button data-key="=" class="k-eq">=</button>
+      </div>
+      <div class="calc-history" id="calc-history"></div>
+    </div>
+    <div class="calc-pane" id="pane-scratchpad">
+      <textarea id="scratchpad-area" placeholder="Ghi nháp công thức, tính toán Littlewood / EOQ / Yield / Displacement Cost... (tự động lưu)"></textarea>
+      <div class="scratch-footer">
+        <span class="muted">Tự động lưu trên trình duyệt</span>
+        <button class="btn-ghost btn-sm" id="btn-clear-scratch">Xóa nháp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Load data scripts (100% file:// compatible, no CORS!) -->
+  <script src="js/data-exam2.js"></script>
+  <script src="js/data-exam3.js"></script>
+  <script src="js/data-exam5.js"></script>
+  <script src="js/data-math11.js"></script>
+  <script src="js/data-math12.js"></script>
+  <script src="js/data-rm-extra.js"></script>
+  <script src="js/data-econ-extra.js"></script>
+  <script src="js/data-reference.js"></script>
+  <script src="js/data-curriculum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
